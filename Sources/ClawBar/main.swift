@@ -114,8 +114,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 let meters = showingStatusDetails ? statusMeters : hostMeters
                 let meter = meters.first(where: { line.hasPrefix($0.title + ":") || line.hasPrefix($0.title + " ") })
                 let iconTitle = meter?.title ?? line
-                let accent = MetricVisuals.menuAccentColor(title: iconTitle, percent: meter?.percent)
-                item.image = MetricVisuals.symbolImage(for: iconTitle, color: accent, pointSize: 14)
+                let neutral = MetricVisuals.menuNeutralColor
+                item.image = MetricVisuals.symbolImage(for: iconTitle, color: neutral, pointSize: 14)
 
                 let title = NSMutableAttributedString(string: line, attributes: [
                     .font: NSFont.systemFont(ofSize: NSFont.systemFontSize, weight: .regular),
@@ -126,17 +126,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 if labelLength > 0 {
                     title.addAttributes([
                         .font: NSFont.systemFont(ofSize: NSFont.systemFontSize, weight: .semibold),
-                        .foregroundColor: accent
+                        .foregroundColor: neutral
                     ], range: NSRange(location: 0, length: labelLength))
                 }
                 if let meter, meter.percent != nil, let percentEnd = line.firstIndex(of: "%") {
                     let percentStart = line[..<percentEnd].lastIndex(where: { !$0.isNumber && $0 != "." }).map { line.index(after: $0) } ?? line.startIndex
                     let percentAfter = line.index(after: percentEnd)
-                    title.addAttribute(.foregroundColor, value: accent, range: NSRange(percentStart..<percentAfter, in: line))
+                    title.addAttribute(.foregroundColor, value: neutral, range: NSRange(percentStart..<percentAfter, in: line))
                 }
                 if meter != nil, let start = line.firstIndex(where: { $0 == "▰" || $0 == "▱" }) {
                     let end = line[start...].firstIndex(where: { $0 != "▰" && $0 != "▱" }) ?? line.endIndex
-                    title.addAttribute(.foregroundColor, value: accent, range: NSRange(start..<end, in: line))
+                    title.addAttribute(.foregroundColor, value: neutral, range: NSRange(start..<end, in: line))
                 }
                 item.attributedTitle = title
                 menu.insertItem(item, at: 3 + index)

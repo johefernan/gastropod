@@ -20,7 +20,7 @@ Notable changes to ClawBar are documented here.
 
 ### Fixed
 
-- Menu metrics now use darker adaptive accents in light mode and retain bright accents in dark mode; informational rows no longer use disabled-item dimming. Reopening the menu refreshes appearance-dependent content. Touch Bar colors are unchanged.
+- ClawBar status-bar menu metrics use neutral, system-adaptive colors in both appearances; the Touch Bar palette is unchanged. Informational rows remain readable rather than disabled or dimmed.
 
 - Expanded menus preserve the OpenClaw panel and remain right-aligned. Only the two main controller launcher buttons are hidden while expanded; **×** restores them. Explicit controller widths avoid ambiguous custom-item sizing. Target-Mac visual verification is pending.
 
