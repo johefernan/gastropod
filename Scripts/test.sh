@@ -6,6 +6,7 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
   exit 2
 fi
 mkdir -p "$ROOT/.build/tests"
+cp "$ROOT/Resources/ClawBarLogo.png" "$ROOT/.build/tests/ClawBarLogo.png"
 swiftc -parse-as-library -framework AppKit -framework Security -framework CryptoKit -framework CoreAudio -framework CoreGraphics \
   "$ROOT/Sources/ClawBar/GatewayClient.swift" \
   "$ROOT/Sources/ClawBar/DeviceIdentity.swift" \

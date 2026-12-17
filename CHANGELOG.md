@@ -12,6 +12,8 @@ Notable changes to ClawBar are documented here.
 
 ### Changed
 
+- Adopted the approved right-facing gastropod-shell logo with a smooth, uncurled tip for the menu-bar and Touch Bar buttons; preserved the approved source artwork and added a transparent bundled asset.
+
 - The ClawBar Touch Bar button returns to the startup overview instead of duplicating Status; Status and Host keep their dedicated views.
 
 - Replaced the shared gear expander with individual brightness/audio toggles; tapping again collapses, and switching closes the previous controller to keep the row compact. Menus start collapsed.

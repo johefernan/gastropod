@@ -56,6 +56,11 @@ struct RegressionTests {
             expect(image != nil, "\(label) must map to an available SF Symbol")
         }
         _ = NSApplication.shared
+        let logoURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/ClawBarLogo.png")
+        let logo = ClawBarIcon.image(resourceURL: logoURL)
+        expect(logo.isTemplate, "official shell adapts to menu-bar and Touch Bar appearances")
+        expect(logo.size == NSSize(width: 18, height: 18), "shell keeps the existing icon layout size")
+        expect(logo.representations.contains { $0.pixelsWide > 0 && $0.pixelsHigh > 0 }, "official shell resource decodes")
         for appearanceName in [NSAppearance.Name.aqua, .darkAqua] {
             var components: [CGFloat] = []
             NSAppearance(named: appearanceName)!.performAsCurrentDrawingAppearance {

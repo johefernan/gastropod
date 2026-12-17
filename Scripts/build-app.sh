@@ -9,7 +9,8 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
   exit 2
 fi
 command -v swiftc >/dev/null || { echo "Install Xcode Command Line Tools first (xcode-select --install)." >&2; exit 2; }
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp "$ROOT/Resources/ClawBarLogo.png" "$APP/Contents/Resources/ClawBarLogo.png"
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
 swiftc -O -target x86_64-apple-macosx13.0 \
   -framework AppKit -framework Security -framework CryptoKit -framework CoreAudio -framework CoreGraphics \
