@@ -2,7 +2,7 @@
 
 ## Data and privilege boundary
 
-- ClawBar is a native macOS menu-bar/Touch Bar client. All displayed host metrics come from the authenticated Gateway `system.info` RPC, not the Mac.
+- Gastropod is a native macOS menu-bar/Touch Bar client. All displayed host metrics come from the authenticated Gateway `system.info` RPC, not the Mac.
 - The WebSocket connection requests exactly `operator.read` and rejects unexpected granted scopes. Remote URLs require `wss://`; plaintext is limited to localhost.
 - The only application RPCs are `health`, `status`, `system.info`, and `sessions.list`. No session actions, messaging, shell access, or Gateway configuration writes.
 - Ed25519 identity and Gateway credentials live in Keychain. A failed/denied Keychain read throws rather than being mistaken for a missing identity.

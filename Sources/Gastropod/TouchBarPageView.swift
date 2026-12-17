@@ -3,7 +3,7 @@ import AppKit
 /// A single drawing surface: no stacked/hidden text views competing for 24pt of height.
 @MainActor
 final class TouchBarPageView: NSView {
-    private var text = "ClawBar · starting"
+    private var text = "Gastropod · starting"
     private var meter: GatewayMeter?
     private(set) var counterText = "1/1"
 

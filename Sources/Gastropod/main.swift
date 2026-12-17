@@ -32,6 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var showingHostOnly = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        PreferencesMigration.migrateLegacyPreferences()
         UserDefaults.standard.register(defaults: [
             Self.showBrightnessKey: true,
             Self.showVolumeKey: true
@@ -61,7 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let button = item.button {
             button.image = Self.makeMenuBarIcon()
             button.imagePosition = .imageOnly
-            button.toolTip = "ClawBar · OpenClaw Gateway"
+            button.toolTip = "Gastropod · OpenClaw Gateway"
         }
         let menu = NSMenu()
         menu.delegate = self
@@ -78,7 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(NSMenuItem(title: "Settings…", action: #selector(showTouchBarSettings), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: "Configure Gateway…", action: #selector(showSettings), keyEquivalent: ","))
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Quit ClawBar", action: #selector(quit), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit Gastropod", action: #selector(quit), keyEquivalent: "q"))
         for entry in menu.items where entry.action != nil { entry.target = self }
         item.menu = menu
         statusItem = item
@@ -96,9 +97,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let status = statusItem?.menu?.item(withTag: 10) { status.title = gatewayText }
         if let lastUpdated {
             let time = lastUpdated.formatted(date: .omitted, time: .standard)
-            statusItem?.button?.toolTip = "ClawBar · \(gatewayText) · last updated \(time)"
+            statusItem?.button?.toolTip = "Gastropod · \(gatewayText) · last updated \(time)"
         } else {
-            statusItem?.button?.toolTip = "ClawBar · \(gatewayText)"
+            statusItem?.button?.toolTip = "Gastropod · \(gatewayText)"
         }
         if let header = statusItem?.menu?.item(withTag: 19) {
             header.title = showingStatusDetails ? "OpenClaw Status" : "CPU / RAM / Disk"
@@ -356,7 +357,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 520, height: 205), styleMask: [.titled, .closable], backing: .buffered, defer: false)
         // Swift owns this window. NSWindow must not self-release on the red close button.
         window.isReleasedWhenClosed = false
-        window.title = "ClawBar Gateway"
+        window.title = "Gastropod Gateway"
         let url = NSTextField(string: UserDefaults.standard.string(forKey: "gatewayURL") ?? "wss://gateway.example.com")
         url.placeholderString = "wss://your-gateway.example.com"
         let token = NSSecureTextField()
@@ -386,7 +387,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    private static func makeMenuBarIcon() -> NSImage { ClawBarIcon.image() }
+    private static func makeMenuBarIcon() -> NSImage { GastropodIcon.image() }
 
     private static func row(_ label: String, _ field: NSView) -> NSStackView {
         let title = NSTextField(labelWithString: label)

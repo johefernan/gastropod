@@ -3,7 +3,7 @@ import zlib
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-data = (root / "Resources/Branding/ClawBar-approved.png").read_bytes()
+data = (root / "Resources/Gastropod/Branding/Gastropod-approved.png").read_bytes()
 position = 8
 compressed = bytearray()
 while position < len(data):
@@ -56,5 +56,5 @@ for y in range(size):
 def chunk(kind, payload):
     return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", zlib.crc32(kind + payload))
 image = bytes([137, 80, 78, 71, 13, 10, 26, 10]) + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(output, 9)) + chunk(b"IEND", b"")
-(root / "Resources/ClawBarLogo.png").write_bytes(image)
+(root / "Resources/Gastropod/GastropodLogo.png").write_bytes(image)
 print(f"Prepared {size}x{size} transparent logo from approved artwork")

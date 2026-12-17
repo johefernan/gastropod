@@ -1,6 +1,6 @@
 # Changelog
 
-Notable changes to ClawBar are documented here.
+Notable changes to Gastropod are documented here.
 
 ## [Unreleased] - 2026-12-12
 
@@ -12,9 +12,11 @@ Notable changes to ClawBar are documented here.
 
 ### Changed
 
+- Renamed the project and product from ClawBar to 🐚 **Gastropod**, including source, resource, build, repository, and user-facing names. The bundle identifier becomes `com.johefernan.gastropod`, with a one-time migration for existing gateway/Touch Bar preferences. Keychain service and Touch Bar identifiers stay under `com.johefernan.clawbar` to preserve credentials and pairing.
+
 - Adopted the approved right-facing gastropod-shell logo with a smooth, uncurled tip for the menu-bar and Touch Bar buttons; preserved the approved source artwork and added a transparent bundled asset.
 
-- The ClawBar Touch Bar button returns to the startup overview instead of duplicating Status; Status and Host keep their dedicated views.
+- The Gastropod Touch Bar button returns to the startup overview instead of duplicating Status; Status and Host keep their dedicated views.
 
 - Replaced the shared gear expander with individual brightness/audio toggles; tapping again collapses, and switching closes the previous controller to keep the row compact. Menus start collapsed.
 - Settings now contains only **Brightness** and **Volume** visibility choices. Volume includes mute; the old independent mute preference is no longer used.
@@ -22,7 +24,7 @@ Notable changes to ClawBar are documented here.
 
 ### Fixed
 
-- ClawBar status-bar menu metrics use neutral, system-adaptive colors in both appearances; the Touch Bar palette is unchanged. Informational rows remain readable rather than disabled or dimmed.
+- Gastropod status-bar menu metrics use neutral, system-adaptive colors in both appearances; the Touch Bar palette is unchanged. Informational rows remain readable rather than disabled or dimmed.
 
 - Expanded menus preserve the OpenClaw panel and remain right-aligned. Only the two main controller launcher buttons are hidden while expanded; **×** restores them. Explicit controller widths avoid ambiguous custom-item sizing. Target-Mac visual verification is pending.
 

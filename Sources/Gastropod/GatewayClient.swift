@@ -134,7 +134,7 @@ final class GatewayClient {
                     "role": "operator", "scopes": scopes,
                     "caps": [], "commands": [], "permissions": [String: Bool](),
                     "auth": ["token": authToken], "device": device,
-                    "locale": Locale.current.identifier, "userAgent": "ClawBar/0.1.0"
+                    "locale": Locale.current.identifier, "userAgent": "Gastropod/0.1.0"
                 ]
             ]
             try await send(connect, over: socket)

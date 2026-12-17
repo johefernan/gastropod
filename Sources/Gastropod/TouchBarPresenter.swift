@@ -17,7 +17,7 @@ final class TouchBarPresenter: NSObject, NSTouchBarDelegate {
     private static let audioLevelsID = NSTouchBarItem.Identifier("com.johefernan.clawbar.audio.levels")
     private static let adjustmentStep: Float = 0.05
 
-    private var pages = ["ClawBar · starting"]
+    private var pages = ["Gastropod · starting"]
     private var pageIndex = 0
     private var bar: NSTouchBar?
     private var trayItem: NSCustomTouchBarItem?
@@ -46,7 +46,7 @@ final class TouchBarPresenter: NSObject, NSTouchBarDelegate {
     func install() -> Bool {
         guard PrivateTouchBar.available else { return false }
         let item = NSCustomTouchBarItem(identifier: NSTouchBarItem.Identifier(Self.trayID))
-        item.view = NSButton(title: "ClawBar", target: self, action: #selector(showOverview))
+        item.view = NSButton(title: "Gastropod", target: self, action: #selector(showOverview))
         trayItem = item
         PrivateTouchBar.addTrayItem(item)
         makeTouchBar()
@@ -295,11 +295,11 @@ final class TouchBarPresenter: NSObject, NSTouchBarDelegate {
         switch identifier {
         case Self.logoID:
             let item = NSCustomTouchBarItem(identifier: identifier)
-            let button = NSButton(image: ClawBarIcon.image(), target: self, action: #selector(showOverview))
+            let button = NSButton(image: GastropodIcon.image(), target: self, action: #selector(showOverview))
             button.isBordered = false
             button.imagePosition = .imageOnly
-            button.toolTip = "ClawBar · Overview"
-            button.setAccessibilityLabel("Show ClawBar overview")
+            button.toolTip = "Gastropod · Overview"
+            button.setAccessibilityLabel("Show Gastropod overview")
             item.view = button
             return item
         case Self.textID:

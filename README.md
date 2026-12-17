@@ -1,8 +1,8 @@
-# 🐚 ClawBar
+# 🐚 Gastropod
 
-<p align="center"><img src="Resources/ClawBarLogo.png" width="240" alt="ClawBar gastropod-shell logo"></p>
+<p align="center"><img src="Resources/Gastropod/GastropodLogo.png" width="240" alt="Gastropod gastropod-shell logo"></p>
 
-An open-source macOS Touch Bar and menu-bar companion for OpenClaw. ClawBar is intended to show a compact, read-only view of the OpenClaw Gateway and its host from a MacBook Pro with a Touch Bar.
+An open-source macOS Touch Bar and menu-bar companion for OpenClaw. Gastropod is intended to show a compact, read-only view of the OpenClaw Gateway and its host from a MacBook Pro with a Touch Bar.
 
 See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 
@@ -20,22 +20,22 @@ See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 
 ## Security and scope
 
-- OpenClaw access is read-only: ClawBar will not start, stop, or steer sessions, or change Gateway configuration. The optional Touch Bar controls change local display brightness and system output volume/mute.
+- OpenClaw access is read-only: Gastropod will not start, stop, or steer sessions, or change Gateway configuration. The optional Touch Bar controls change local display brightness and system output volume/mute.
 - Connect through OpenClaw's documented Gateway protocol using a persistent Ed25519 device identity; request only operator.read. Device private key, shared Gateway token, and issued device token are stored in macOS Keychain.
 - Never commit Gateway tokens, private keys, or machine-specific configuration.
-- Host metrics are fetched from the OpenClaw Gateway host over its authenticated WebSocket; ClawBar does not present MacBook resource metrics as Gateway metrics. Fields not supplied by the Gateway are omitted.
+- Host metrics are fetched from the OpenClaw Gateway host over its authenticated WebSocket; Gastropod does not present MacBook resource metrics as Gateway metrics. Fields not supplied by the Gateway are omitted.
 
 ## Status
 
-ClawBar has been **compiled and tested on the target Intel MacBook Pro with a Touch Bar** (`MacBookPro16,1`). It is a working source-built app under active development, not an untested concept.
+Gastropod has been **compiled and tested on the target Intel MacBook Pro with a Touch Bar** (`MacBookPro16,1`). It is a working source-built app under active development, not an untested concept.
 
-- **Automated validation:** [macOS CI for `8d83ab8`](https://github.com/johefernan/clawbar/actions/runs/48475883388) passed the regression checks and Intel app build.
+- **Automated validation:** [macOS CI for `8d83ab8`](https://github.com/johefernan/gastropod/actions/runs/48475883388) passed the regression checks and Intel app build.
 - **On-device testing:** the maintainer has tested Gateway connectivity, menu-bar information, and Touch Bar presentation. Real-device feedback continues to guide visual fixes.
 - **Current follow-up:** the latest Touch Bar layout repair (colored meters, visible page counters, and icon-only branding) still needs its own macOS build and on-device verification. Settings Save/close/reopen and Keychain prompt behavior also remain regression-test priorities; earlier successful builds do not establish that these issues are resolved.
 
-The **ClawBar** Touch Bar button returns to the startup overview (the paged summary), starting at its first item. **Status** shows concise Gateway-host metrics and available runtime/session details; **Host** switches to Gateway-host CPU, RAM, and disk meters. Up/down buttons page the current view. Metrics with known percentages use colored bars; unavailable percentages remain text rather than implying zero usage. Full numeric details are available in the menu. Session details follow the Gateway's most recent session, which may not be the conversation currently open in another client.
+The **Gastropod** Touch Bar button returns to the startup overview (the paged summary), starting at its first item. **Status** shows concise Gateway-host metrics and available runtime/session details; **Host** switches to Gateway-host CPU, RAM, and disk meters. Up/down buttons page the current view. Metrics with known percentages use colored bars; unavailable percentages remain text rather than implying zero usage. Full numeric details are available in the menu. Session details follow the Gateway's most recent session, which may not be the conversation currently open in another client.
 
-Persistent Touch Bar presentation uses the **unsupported private DFRFoundation API**; built-in display brightness uses the private DisplayServices API. Both may behave differently across macOS releases. ClawBar is source-built and is not notarized or intended for Mac App Store distribution.
+Persistent Touch Bar presentation uses the **unsupported private DFRFoundation API**; built-in display brightness uses the private DisplayServices API. Both may behave differently across macOS releases. Gastropod is source-built and is not notarized or intended for Mac App Store distribution.
 
 ## Build and test
 
@@ -47,20 +47,20 @@ Persistent Touch Bar presentation uses the **unsupported private DFRFoundation A
 
 ### Build and launch
 
-From your local ClawBar checkout on the Mac:
+From your local Gastropod checkout on the Mac:
 
 ```bash
-cd /path/to/clawbar
+cd /path/to/gastropod
 bash Scripts/test.sh
 bash Scripts/build-app.sh
-open .build/ClawBar.app
+open .build/Gastropod.app
 ```
 
-The build script compiles the Intel app and ad-hoc signs `.build/ClawBar.app`. Quit any already-running copy before opening a rebuilt version. To install it, quit ClawBar, copy the app bundle into `/Applications`, and launch that copy instead. No Swift package dependency installation is required.
+The build script compiles the Intel app and ad-hoc signs `.build/Gastropod.app`. Quit any already-running copy before opening a rebuilt version. To install it, quit Gastropod, copy the app bundle into `/Applications`, and launch that copy instead. No Swift package dependency installation is required.
 
 ### Connect to OpenClaw
 
-1. Open **Settings** from the ClawBar menu-bar menu.
+1. Open **Settings** from the Gastropod menu-bar menu.
 2. Enter the Gateway WebSocket URL and shared token, then choose **Save and connect**. Remote connections require `wss://`; plaintext `ws://` is allowed only for localhost (for example, `ws://127.0.0.1:18789` when the Gateway is on the same Mac or reached through a local tunnel).
 3. If the Gateway requires device pairing, review and approve the request **on the Gateway host**:
 
@@ -69,14 +69,14 @@ The build script compiles the Intel app and ad-hoc signs `.build/ClawBar.app`. Q
    openclaw devices approve <requestId>
    ```
 
-   Approve only the request belonging to your ClawBar installation. Subsequent connections use the issued device token.
+   Approve only the request belonging to your Gastropod installation. Subsequent connections use the issued device token.
 4. Check the menu-bar status, then use **Status**, **Host**, and the page arrows on the Touch Bar to verify live information.
 
-ClawBar stores its persistent Ed25519 identity and authentication tokens in macOS Keychain and requests only `operator.read`. Never put tokens in source files or shell commands. The Gateway may run on Linux, but the app and AppKit tests must be built and run on macOS.
+Gastropod stores its persistent Ed25519 identity and authentication tokens in macOS Keychain and requests only `operator.read`. Never put tokens in source files or shell commands. The Gateway may run on Linux, but the app and AppKit tests must be built and run on macOS.
 
 ### After making changes
 
-Run `bash Scripts/test.sh` and `bash Scripts/build-app.sh` again, then relaunch the rebuilt app. [GitHub Actions](https://github.com/johefernan/clawbar/actions) runs both scripts for pushes and pull requests. A successful CI run confirms automated checks and compilation, not physical Touch Bar rendering or Keychain/Settings behavior; use the manual checklist below before a release.
+Run `bash Scripts/test.sh` and `bash Scripts/build-app.sh` again, then relaunch the rebuilt app. [GitHub Actions](https://github.com/johefernan/gastropod/actions) runs both scripts for pushes and pull requests. A successful CI run confirms automated checks and compilation, not physical Touch Bar rendering or Keychain/Settings behavior; use the manual checklist below before a release.
 
 ## Regression checks
 
@@ -84,7 +84,7 @@ Run `bash Scripts/test.sh` on macOS for deterministic parser, percentage, page-a
 
 Manual checks before a release:
 
-- Save Settings, reopen it, use the red close button, and reopen again; ClawBar should remain running.
+- Save Settings, reopen it, use the red close button, and reopen again; Gastropod should remain running.
 - Save a different endpoint while a refresh is active; old data must not replace the new endpoint view.
 - Check dark/light menu appearance, single-row meters, visible page counters, low/high brightness and volume icon buttons, and mute on the real Touch Bar.
 - Open each controller: the OpenClaw panel must remain visible, with its existing page selection. The right-aligned menu shows less/more buttons, slider, **×**, and audio-only mute; both main sun/speaker launchers are hidden. Check that audio is not blank. Press **×** to restore the launchers.

@@ -56,8 +56,24 @@ struct RegressionTests {
             expect(image != nil, "\(label) must map to an available SF Symbol")
         }
         _ = NSApplication.shared
-        let logoURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/ClawBarLogo.png")
-        let logo = ClawBarIcon.image(resourceURL: logoURL)
+        let migratedSuite = "gastropod.tests.migrated-preferences"
+        let migratedDefaults = UserDefaults(suiteName: migratedSuite)!
+        migratedDefaults.removePersistentDomain(forName: migratedSuite)
+        let legacyPreferences = [
+            "gatewayURL": "wss://gateway.example.com",
+            "showTouchBarBrightnessControl": false,
+            "showTouchBarVolumeControl": false
+        ]
+        PreferencesMigration.migrateLegacyPreferences(from: legacyPreferences, to: migratedDefaults)
+        PreferencesMigration.migrateLegacyPreferences(from: legacyPreferences, to: migratedDefaults)
+        expect(migratedDefaults.string(forKey: "gatewayURL") == "wss://gateway.example.com", "migration preserves gateway URL")
+        expect(!migratedDefaults.bool(forKey: "showTouchBarBrightnessControl") && !migratedDefaults.bool(forKey: "showTouchBarVolumeControl"), "migration preserves disabled Touch Bar controls")
+        migratedDefaults.removePersistentDomain(forName: migratedSuite)
+        let plistURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/Info.plist")
+        let plist = NSDictionary(contentsOf: plistURL)
+        expect(plist?["CFBundleIdentifier"] as? String == "com.johefernan.gastropod", "bundle identifier uses the new namespace")
+        let logoURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/Gastropod/GastropodLogo.png")
+        let logo = GastropodIcon.image(resourceURL: logoURL)
         expect(logo.isTemplate, "official shell adapts to menu-bar and Touch Bar appearances")
         expect(logo.size == NSSize(width: 18, height: 18), "shell keeps the existing icon layout size")
         expect(logo.representations.contains { $0.pixelsWide > 0 && $0.pixelsHigh > 0 }, "official shell resource decodes")
@@ -101,11 +117,11 @@ struct RegressionTests {
             tap(source)
             expect(navigation == (sourceID == statusID ? "status" : "host"), "Status and Host retain their own navigation")
             tap(logo)
-            expect(navigation == "overview" && page.counterText == "1/6", "ClawBar returns to the six-item overview from Status or Host")
+            expect(navigation == "overview" && page.counterText == "1/6", "Gastropod returns to the six-item overview from Status or Host")
             for _ in 0..<5 { tap(next) }
             expect(page.counterText == "6/6", "all overview items remain reachable")
             tap(logo)
-            expect(page.counterText == "1/6", "ClawBar resets overview to its first page")
+            expect(page.counterText == "1/6", "Gastropod resets overview to its first page")
         }
         for _ in 0..<10 {
             for (launcherID, contentID, expectedButtons, sliderAction) in [

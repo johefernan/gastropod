@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleIdentifier</key>
-    <string>com.johefernan.clawbar</string>
+    <string>com.johefernan.gastropod</string>
     <key>CFBundleName</key>
-    <string>ClawBar</string>
+    <string>Gastropod</string>
     <key>CFBundleDisplayName</key>
-    <string>ClawBar</string>
+    <string>Gastropod</string>
     <key>CFBundleExecutable</key>
-    <string>ClawBar</string>
+    <string>Gastropod</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
