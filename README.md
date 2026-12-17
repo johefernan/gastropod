@@ -15,7 +15,7 @@ See [CHANGELOG.md](CHANGELOG.md) for recent changes.
 - A paged Touch Bar summary with **Status** for full session/runtime details and **Host** to leave Status and show only Gateway-host CPU, RAM, and disk usage with colored progress bars and native per-metric SF Symbols; matching host-only and refresh choices are available in the menu-bar menu.
 - Separate right-aligned brightness (yellow sun) and audio (blue speaker) buttons expand a right-aligned control menu beside the unchanged OpenClaw panel. The menu contains less/more icon buttons, a continuous slider, and **×** to close; audio also includes mute (red when muted). Only the main sun/speaker launcher buttons are hidden while expanded; **×** restores them. **Settings…** remembers **Brightness** and **Volume** visibility; Volume includes mute. Menus start collapsed.
 - Controller menus update the same Touch Bar rather than dismissing and presenting the entire bar. Expanded controls have explicit widths; physical Touch Bar validation remains required.
-- The official monochrome gastropod-shell logo for the menu-bar and Touch Bar buttons, rendered as a template image so macOS adapts it to light and dark appearances. See [branding](docs/branding.md) for the approved source.
+- The official monochrome gastropod-shell logo for the menu-bar and Touch Bar buttons, rendered as a template image so macOS adapts it to light and dark appearances.
 - Intel build targeting the 2019 MacBook Pro 16-inch (`MacBookPro16,1`); latest-change validation remains a release step.
 
 ## Security and scope
