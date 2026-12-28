@@ -14,7 +14,7 @@ Notable changes to Gastropod are documented here.
 
 - Renamed the project and product from ClawBar to 🐚 **Gastropod**, including source, resource, build, repository, and user-facing names. The bundle identifier becomes `com.johefernan.gastropod`, with a one-time migration for existing gateway/Touch Bar preferences. Keychain service and Touch Bar identifiers stay under `com.johefernan.clawbar` to preserve credentials and pairing.
 
-- Adopted the approved right-facing gastropod-shell logo with a smooth, uncurled tip for the menu-bar and Touch Bar buttons; preserved the approved source artwork and added a transparent bundled asset.
+- Updated the gastropod-shell logo orientation with an upper-left tip for the menu-bar and Touch Bar buttons; preserved the selected source artwork and regenerated the transparent bundled asset.
 
 - The Gastropod Touch Bar button returns to the startup overview instead of duplicating Status; Status and Host keep their dedicated views.
 
