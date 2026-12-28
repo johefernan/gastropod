@@ -59,7 +59,7 @@ struct RegressionTests {
         let migratedSuite = "gastropod.tests.migrated-preferences"
         let migratedDefaults = UserDefaults(suiteName: migratedSuite)!
         migratedDefaults.removePersistentDomain(forName: migratedSuite)
-        let legacyPreferences = [
+        let legacyPreferences: [String: Any] = [
             "gatewayURL": "wss://gateway.example.com",
             "showTouchBarBrightnessControl": false,
             "showTouchBarVolumeControl": false
